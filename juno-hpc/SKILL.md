@@ -1,9 +1,35 @@
 ---
 name: juno-hpc
-description: Expert knowledge of the UTD Juno HPC cluster (SLURM scheduler, partitions, storage, modules, parallel programming). Use when the user asks about running jobs on Juno, writing SLURM batch scripts, choosing GPU/CPU partitions, managing storage quotas, loading software modules, transferring data, setting up conda environments, or any task related to UTD's Juno HPC system.
+description: Expert knowledge of the UTD Juno HPC cluster (SLURM scheduler, partitions, storage, modules, parallel programming). Use when the user asks about running jobs on Juno, writing SLURM batch scripts, choosing GPU/CPU partitions, managing storage quotas, loading software modules, transferring data, setting up conda environments, or any task related to UTD's Juno HPC system. Also handles SSH key setup for non-interactive/programmatic access to Juno — required before any agent or script can run SSH commands against the cluster.
 ---
 
 # Juno HPC Cluster — UTD
+
+## SSH Key Setup (Required for Non-Interactive Access)
+
+Juno uses password/GSSAPI authentication by default. Non-interactive SSH (e.g., running commands via `ssh user@juno ...` from a script or agent) will fail with `Permission denied` unless a public key is authorized on the cluster.
+
+**One-time setup — must be done before any programmatic SSH use:**
+
+1. Identify the local public key:
+   ```bash
+   ls ~/.ssh/*.pub
+   ```
+2. Copy its contents, then log into Juno interactively and run:
+   ```bash
+   echo "<paste-public-key-here>" >> ~/.ssh/authorized_keys
+   chmod 600 ~/.ssh/authorized_keys
+   ```
+3. Load the key into the local SSH agent:
+   ```bash
+   ssh-add ~/.ssh/id_rsa   # or whichever key was authorized
+   ```
+4. Verify passwordless access works:
+   ```bash
+   ssh <netid>@juno.utdallas.edu "echo ok"
+   ```
+
+If the user hasn't done this yet, guide them through it before attempting any SSH commands. The user must perform step 2 interactively (password login) — this cannot be automated.
 
 ## Quick Reference
 
