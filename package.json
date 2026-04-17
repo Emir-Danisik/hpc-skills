@@ -1,0 +1,17 @@
+{
+  "name": "utd-hpc-skills",
+  "version": "1.0.0",
+  "description": "Claude Code skills for UTD's Juno HPC cluster",
+  "bin": {
+    "utd-hpc-skills": "./install.js"
+  },
+  "files": [
+    "install.js",
+    "juno-hpc.skill"
+  ],
+  "scripts": {
+    "start": "node install.js"
+  },
+  "keywords": ["claude", "claude-code", "hpc", "juno", "slurm", "utd"],
+  "license": "MIT"
+}
